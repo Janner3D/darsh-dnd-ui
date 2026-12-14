@@ -894,8 +894,10 @@ export class Bar {
     // Niveau choisi dans le tiroir : l'activité qui dépense l'emplacement (Marque du chasseur en a trois,
     // dont une seule le consomme), sinon dnd5e ouvrirait son choix d'activité et perdrait le niveau. Issue #11 : celle qui a un
     // temps d'incantation d'abord — une suite sans temps d'incantation laissée à « dépense un emplacement » partait à sa place.
-    const ritual = !slot && ritualUse(r.item, r.activity);
-    if ( ritual ) return useFromBar(ritual.activity, { event, ...ritual.usage });
+    const ritual = ritualUse(r.item, r.activity);
+    if ( ritual && !slot ) return useFromBar(ritual.activity, { event, ...ritual.usage });
+    // Keep the selected slot and Core's ritual-or-slot prompt on a prepared Wizard copy.
+    if ( ritual && slot && !ritual.usage.consume ) activity = ritual.activity;
     if ( slot && !activity ) activity = castActivityOf(r.item);
     // §65 : par le moteur — un sort refusé par le seul champ antimagie propose « le faire quand même » (adapter/engine.mjs).
     if ( slot && activity ) return useFromBar(activity, { event, spell: { slot } }, { configure: false });

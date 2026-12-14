@@ -17,7 +17,7 @@ import { registerFrieze, startFrieze, getFrieze } from "./runtime/frieze.mjs";
 import { registerParty, startParty, getParty } from "./runtime/party.mjs";
 import { registerCanvas, setupCanvas } from "./runtime/canvas.mjs";
 import { route, listRoutes } from "./runtime/router.mjs";
-import { engineActive, engineReason, legacyWorld } from "./adapter/engine.mjs";
+import { engineActive, engineReason, coreVersion, legacyWorld } from "./adapter/engine.mjs";
 import { Portrait } from "./apps/portrait.mjs";
 import { PortraitPreview } from "./apps/preview.mjs";
 import { registerTheme, startTheme } from "./runtime/theme.mjs";
@@ -35,6 +35,15 @@ let preview = null;
 let configured = false;
 Hooks.once("init", () => {
   if ( !legacyWorld() ) return;
+  // Core 0.304.0 draws these PIXI markers using FA6. Foundry 14 ships FA7 and
+  // its legacy FontAwesome fallback references a missing compatibility file.
+  if ( coreVersion() === "0.304.0" && globalThis.FontFace && document.fonts ) {
+    const src = new URL("../../../fonts/fontawesome/webfonts/fa-solid-900.woff2", import.meta.url);
+    const face = new FontFace("Font Awesome 6 Pro", `url("${src.href}")`, {
+      weight: "900", unicodeRange: "U+F0D0, U+F252, U+F2A2, U+F601"
+    });
+    face.load().then(loaded => document.fonts.add(loaded)).catch(err => log.warn("Core marker font unavailable", err));
+  }
   configured = true;
   registerSettings(applyScale, applyFade, applyCalendars);
   registerFriezeSettings(() => getFrieze()?.scheduleRender());

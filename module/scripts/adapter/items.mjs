@@ -121,24 +121,49 @@ export function isActiveItem(item) {
   return (item.system.activities ?? []).some(isActiveActivity);
 }
 
-/** Only Core can tell whether the character can cast this particular spell as a ritual now. */
-// Pass the decision before Core checks slot availability. Keep native configuration for summons.
-export function ritualUse(item, explicit) {
-  if ( item.type !== "spell" || !item.system.properties?.has?.("ritual") ) return null;
+/**
+ * Core 0.304.0 treats an empty classIdentifier as a class name. For a single-class Wizard's
+ * untagged spellbook entry, ask again with a transient copy carrying the missing class link.
+ * Use the same activity for the cell and the cast so Core still checks preparation, combat,
+ * remaining slots and all other restrictions. Never edit the owned item.
+ */
+function ritualDecision(item, explicit) {
+  const s = item.system;
+  if ( item.type !== "spell" || !s.properties?.has?.("ritual") ) return null;
   const activity = explicit ?? castActivityOf(item);
-  if ( !activity || ritualOf(activity) !== "ritual" ) return null;
-  return { activity, usage: { consume: { spellSlot: false }, scaling: 0, ...engineUsage({ ritual: "ritual" }) } };
+  if ( !activity ) return null;
+  const mode = ritualOf(activity);
+  if ( mode === "ritual" ) return { activity, automatic: true };
+  if ( mode !== "none" || !activity.requiresSpellSlot || !activity.consumption?.spellSlot
+    || activity.type === "forward" || s.method !== "spell" || !s.canPrepare || !(s.level > 0)
+    || s.classIdentifier || s.sourceClass || s.sourceItem || String(s.source?.rules) === "2024"
+    || item.getFlag?.("dnd5e", "cachedFor") || item.getFlag?.("dnd5e", "advancementOrigin")
+    || item.getFlag?.("dnd5e", "spellLevel") || typeof item.clone !== "function" ) return null;
+  const classes = Object.keys(item.actor?.classes ?? {});
+  if ( classes.length !== 1 || classes[0] !== "wizard" ) return null;
+  try {
+    const copy = item.clone({ "system.sourceItem": "class:wizard" }, { keepId: true });
+    const cast = copy.system.activities.get(activity.id);
+    if ( !cast || cast.actor !== item.actor ) return null;
+    const decision = ritualOf(cast);
+    return ["ritual", "ask"].includes(decision) ? { activity: cast, automatic: decision === "ritual" } : null;
+  } catch ( err ) {
+    log.warn("Could not resolve Wizard ritual", err);
+    return null;
+  }
 }
 
-function automaticRitual(item) {
-  if ( item.type !== "spell" || !item.system.properties?.has?.("ritual") ) return null;
-  const cast = castActivityOf(item);
-  return cast && ritualOf(cast) === "ritual" ? cast : null;
+// Let Core offer the normal choice on a prepared copy. Only an automatic ritual bypasses slot consumption.
+export function ritualUse(item, explicit) {
+  const choice = ritualDecision(item, explicit);
+  if ( !choice ) return null;
+  return { activity: choice.activity, usage: choice.automatic
+    ? { consume: { spellSlot: false }, scaling: 0, ...engineUsage({ ritual: "ritual" }) } : {} };
 }
 
 export function isSpellReady(item, ritualCast=null) {
   if ( item.type !== "spell" || item.system.level === 0 || !item.system.canPrepare || (item.system.prepared ?? 0) > 0 ) return true;
-  return ritualCast ?? !!automaticRitual(item);
+  return ritualCast ?? !!ritualDecision(item)?.automatic;
 }
 
 /**
@@ -314,8 +339,8 @@ export function cellView(actor, ref, ctx) {
   const { item } = r;
   if ( item.getFlag?.("dnd5e", "cachedFor") ) return null;   // 0.20.2 : copie de sort d'une activité « cast » (voir tabOf)
   // A follow-up activity can precede the cast in a spellbook entry. Keep separately pinned activities independent.
-  const ritual = r.activity ? null : automaticRitual(item);
-  const activity = r.activity ?? ritual ?? item.system.activities?.contents?.[0] ?? null;
+  const ritual = ritualDecision(item, r.activity);
+  const activity = ritual?.activity ?? r.activity ?? item.system.activities?.contents?.[0] ?? null;
   const type = activity?.activation?.type ?? null;
   // 0.19.2 : le coût que le moteur fera payer (Observateur : Chercher par une action Bonus), sinon l'activation de la donnée.
   // 0.25.3 : avec les raisons, en un seul calcul du moteur (`cellStateOf`).
@@ -349,7 +374,7 @@ export function cellView(actor, ref, ctx) {
     || (!!item.system.identifier && (i.system?.identifier === item.system.identifier)));
   // 0.20.0 : un sort que le moteur lancera en rituel d'office (hors combat, sans emplacement — même non préparé avec Savoir rituel,
   // moteur §139) n'est grisé ni « non préparé » ni « pas d'emplacement », et n'ouvre pas le tiroir des niveaux.
-  const ritualCast = !!ritual || (isSpell && !!r.activity && ritualOf(r.activity) === "ritual");
+  const ritualCast = !!ritual?.automatic;
   const needsSlot = !ritualCast && !running && leveled && (r.activity ? slotted(r.activity)
     : acts.length ? (acts.some(slotted) && !acts.some(freeCast)) : !!CONFIG.DND5E.spellcasting[item.system.method]?.slots);
   const castsWithSlot = leveled && (r.activity ? slotted(r.activity) : acts.some(slotted));

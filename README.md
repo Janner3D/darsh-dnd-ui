@@ -1,6 +1,6 @@
 # DAS Legacy Combat UI (2014)
 
-Local candidate 0.45.0 adapts [Darshyne's Combat UI](https://github.com/Darshyne/darsh-dnd-ui) for [DAS Legacy Core](https://github.com/Janner3D/dnd5e-combat) 0.304.0. See the [2014 notes and checks](docs/legacy-2014.md).
+Release 0.45.0 adapts [Darshyne's Combat UI](https://github.com/Darshyne/darsh-dnd-ui) for [DAS Legacy Core](https://github.com/Janner3D/dnd5e-combat) 0.304.0. See the [2014 notes and checks](docs/legacy-2014.md).
 
 For Foundry VTT 14 and dnd5e 6.x, this module provides
 
@@ -26,8 +26,13 @@ theme, or follows the **table theme** chosen by the GM (who can share their own 
 
 1. Back up the world and any existing package. The forks retain the original module IDs, so install only one edition of each.
 2. Install [Legacy Core](https://github.com/Janner3D/dnd5e-combat/releases/latest/download/module.json). Select dnd5e Legacy rules and disable Midi-QOL.
-3. With Foundry stopped, extract the local UI ZIP into an empty `Data/modules/darsh-dnd-ui` directory. Check that `module.json` is directly inside it. From source, copy the contents of `module/` instead.
-4. Start the test world and enable both modules. The UI manifest reserves future release URLs. Use the local package until a UI release is published.
+3. In Foundry Setup, open Add-on Modules, select Install Module and paste the [Combat UI manifest](https://github.com/Janner3D/darsh-dnd-ui/releases/latest/download/module.json).
+
+```
+https://github.com/Janner3D/darsh-dnd-ui/releases/latest/download/module.json
+```
+
+4. Enable both Legacy modules in your world. For a manual install, extract the release module.zip into an empty `Data/modules/darsh-dnd-ui` directory while Foundry is stopped.
 
 For tests, run `npm ci` and `npm test`. Set DAS_CORE to the matching Core checkout and DND5E_CSS to the installed system stylesheet for complete integration checks.
 

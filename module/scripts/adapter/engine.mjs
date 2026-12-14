@@ -10,6 +10,8 @@ import { log } from "../shared.mjs";
 const ENGINE_ID = "dnd5e-combat";
 // Core and the upstream edition share an ID. Check the package before registering UI hooks.
 // The engine API may still be initializing during init, so inspect its active state at ready.
+export function coreVersion() { return game.modules.get(ENGINE_ID)?.version; }
+
 export function legacyWorld() {
   const core = game.modules.get(ENGINE_ID);
   return !!core?.active && (core.url === "https://github.com/Janner3D/dnd5e-combat" || core.title?.startsWith("DAS Legacy"))
