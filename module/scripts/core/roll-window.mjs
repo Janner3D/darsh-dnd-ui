@@ -49,7 +49,7 @@ export function diceShown({ advantage=false, disadvantage=false }) {
 
 /**
  * Le mode du jet : forcé par le joueur, sinon ce que donnent le MJ (la demande), le Soutien et le système (fiche, effets, états, règles —
- * lus par le moteur) ; l'Avantage et le Désavantage ensemble s'annulent (PHB 2024).
+ * lus par le moteur) ; l'Avantage et le Désavantage ensemble s'annulent (PHB 2014).
  * @param {{request?: object, system?: {advantage?: boolean, disadvantage?: boolean}, helped?: boolean, forced?: string|null}} input
  * @returns {{mode: "advantage"|"disadvantage"|"normal", sources: {advantage: string[], disadvantage: string[]}}}  `sources` : d'où vient
  *   chacun (`gm`, `help`, `system`, `forced`).

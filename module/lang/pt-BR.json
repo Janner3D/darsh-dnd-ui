@@ -1,7 +1,11 @@
 {
   "DDU": {
+    "Legacy": {
+      "OffhandUsed": "Você já fez o ataque adicional de combate com duas armas neste turno.",
+      "Standby": "DAS Legacy Combat UI exige DAS Legacy Core 0.304.0 ou superior, as regras Legacy (2014) e o Midi-QOL desativado."
+    },
     "Preview": {
-      "Title": "DAS · Combat UI — prévia dos retratos",
+      "Title": "DAS Legacy · Combat UI (2014) — prévia dos retratos",
       "Empty": "Selecione um ou mais tokens para ver seus retratos."
     },
     "Budget": {
@@ -65,7 +69,7 @@
         "Sheet": "Abrir ficha",
         "Remove": "Remover da barra",
         "Light": "Acender / apagar",
-        "WithoutDas": "Usar sem DAS",
+        "WithoutDas": "Usar sem DAS Legacy",
         "Correction": "Correção do MJ"
       },
       "AddRow": "Adicionar linha",
@@ -78,7 +82,7 @@
       "SneakOff": "Parar de se esconder (Alt+C)",
       "ShortRest": "Descanso Curto",
       "LongRest": "Descanso Longo",
-      "NotOwnedItem": "DAS · Combat UI: primeiro adicione este item à ficha do personagem.",
+      "NotOwnedItem": "DAS Legacy · Combat UI (2014): primeiro adicione este item à ficha do personagem.",
       "TooltipHint": "Alt: detalhes · T ou botão do meio: fixar dica",
       "Enchanted": "Encantado: {names}",
       "Form": "Forma: {name}",
@@ -111,7 +115,7 @@
       "MovementClimb": "Escalada: {left} / {allowed}; cada quadrado custa {cost}",
       "Climb": "Escalar: a parede ou, se possível, o teto",
       "ClimbMenu": "Escalada: subir, descer, soltar-se",
-      "NonLethalOn": "Ataques não letais: um golpe corpo a corpo que reduziria uma criatura a 0 PV a deixa com 1 PV, Inconsciente (clique para desativar)",
+      "NonLethalOn": "Ataques não letais — um golpe corpo a corpo que reduz uma criatura a 0 PV a deixa inconsciente e estável com 0 PV. Clique para desativar.",
       "NonLethalOff": "Ataques letais (clique para ativar ataques não letais: nocautear em vez de matar)",
       "Collapse": "Ocultar a barra de ações",
       "Expand": "Mostrar a barra de ações",
@@ -198,7 +202,7 @@
     },
     "Party": {
       "HandRaised": "Mão levantada",
-      "Inspiration": "Inspiração Heroica",
+      "Inspiration": "Inspiração",
       "Hide": "Ocultar grupo",
       "Show": "Mostrar grupo",
       "Menu": {
@@ -207,18 +211,18 @@
         "RaiseHand": "Levantar a mão",
         "LowerHand": "Abaixar a mão",
         "Ping": "Sinalizar",
-        "GiveHeroic": "Conceder Inspiração Heroica",
-        "RemoveHeroic": "Remover Inspiração Heroica"
+        "GiveHeroic": "Conceder Inspiração",
+        "RemoveHeroic": "Remover Inspiração"
       },
-      "InspirationGive": "Inspiração Heroica: clique para conceder",
-      "InspirationRemove": "Inspiração Heroica: clique para remover"
+      "InspirationGive": "Inspiração: clique para conceder",
+      "InspirationRemove": "Inspiração: clique para remover"
     },
     "Portrait": {
       "Ward": "{name}: {value}/{max}",
       "Tier": {
         "unhurt": "Ileso",
         "hurt": "Ferido",
-        "bloodied": "Ensanguentado",
+        "bloodied": "Muito ferido",
         "critical": "Crítico",
         "down": "Caído",
         "dead": "Morto"
@@ -254,9 +258,9 @@
       },
       "EnemyHealth": {
         "Name": "Pontos de Vida das criaturas visíveis aos jogadores",
-        "Hint": "Define o que um jogador vê dos PV de uma criatura cuja ficha não pode abrir, nos retratos do DAS (faixa de iniciativa, grupo, barra): no retrato e na dica da faixa de iniciativa. O mestre e os proprietários sempre veem os PV exatos. As barras de PV dos tokens do Foundry não dependem desta configuração (exibição das barras na configuração do token).",
+        "Hint": "Define o que um jogador vê dos PV de uma criatura cuja ficha não pode abrir, nos retratos do DAS Legacy (faixa de iniciativa, grupo, barra): no retrato e na dica da faixa de iniciativa. O mestre e os proprietários sempre veem os PV exatos. As barras de PV dos tokens do Foundry não dependem desta configuração (exibição das barras na configuração do token).",
         "exact": "Exatos: o indicador acompanha os PV perdidos, PV em números",
-        "tiers": "Por faixa: indicador vermelho e estado escrito (ileso, ferido, ensanguentado, crítico), sem números",
+        "tiers": "Por faixa: indicador vermelho e estado escrito (ileso, ferido, muito ferido, crítico), sem números",
         "none": "Nenhum (somente \"Caído\" ou morto)"
       },
       "frieze": {
@@ -292,7 +296,7 @@
       },
       "friezeDeadMode": {
         "Name": "Faixa: criaturas mortas",
-        "Hint": "O que acontece com as criaturas mortas na Faixa de iniciativa. Ocultas aos jogadores: as criaturas derrotadas somem da Faixa dos jogadores, o mestre continua a vê-las. Removidas do combate: as criaturas que o DAS · Core julga mortas saem do combate, seus tokens e atores ficam na cena. O grupo dos PJs nunca é removido. Pular o turno de um PNJ derrotado é uma configuração do DAS · Core.",
+        "Hint": "O que acontece com as criaturas mortas na Faixa de iniciativa. Ocultas aos jogadores: as criaturas derrotadas somem da Faixa dos jogadores, o mestre continua a vê-las. Removidas do combate: as criaturas que o DAS Legacy · Core (2014) julga mortas saem do combate, seus tokens e atores ficam na cena. O grupo dos PJs nunca é removido. Pular o turno de um PNJ derrotado é uma configuração do DAS Legacy · Core (2014).",
         "off": "Desativado (padrão)",
         "hide": "Ocultas aos jogadores",
         "remove": "Removidas do combate"
@@ -395,7 +399,7 @@
       },
       "friezeColors": {
         "Name": "Faixa: cores",
-        "Hint": "Disposição (padrão): a moldura de sempre, conforme a disposição de cada token. Facção: cada criatura usa a cor da sua facção na tabela de facções do DAS · Core (cor neutra sem facção). Lado em relação ao grupo: aliados com a cor da facção dos PJs, inimigos com a cor hostil, os demais com a cor neutra, conforme as relações, atitudes e rancores do Core. Não altera as cores dos cartões de chat.",
+        "Hint": "Disposição (padrão): a moldura de sempre, conforme a disposição de cada token. Facção: cada criatura usa a cor da sua facção na tabela de facções do DAS Legacy · Core (2014) (cor neutra sem facção). Lado em relação ao grupo: aliados com a cor da facção dos PJs, inimigos com a cor hostil, os demais com a cor neutra, conforme as relações, atitudes e rancores do Core. Não altera as cores dos cartões de chat.",
         "disposition": "Disposição (padrão)",
         "faction": "Facção",
         "party": "Lado em relação ao grupo"
@@ -408,7 +412,7 @@
         "Label": "Editar cores",
         "Hint": "Escolha as cores da barra de ações, dos retratos do grupo e da ordem de turnos: temas predefinidos, seus temas ou o tema da mesa. Salve, exporte e importe temas."
       },
-      "Hint": "As mudanças aparecem na hora; feche sem aplicar para voltar atrás. O tema do DAS de todas as janelas (dnd5e claro, escuro, automático ou BG3) é escolhido nos Ajustes do DAS, aba Geral: estas cores são uma camada por cima, só para a barra.",
+      "Hint": "As mudanças aparecem na hora; feche sem aplicar para voltar atrás. O tema do DAS Legacy de todas as janelas (dnd5e claro, escuro, automático ou BG3) é escolhido nos Ajustes do DAS Legacy, aba Geral: estas cores são uma camada por cima, só para a barra.",
       "FollowTable": "Tema da mesa (escolhido pelo mestre)",
       "Builtin": "Predefinidos",
       "Mine": "Meus temas",
@@ -429,11 +433,11 @@
       "Saved": "Tema salvo: {name}",
       "DeleteConfirm": "Excluir o tema '{name}'?",
       "Imported": "Tema importado: {name}",
-      "ImportInvalid": "Este arquivo não é um tema do DAS · Combat UI.",
+      "ImportInvalid": "Este arquivo não é um tema do DAS Legacy · Combat UI (2014).",
       "ImportRejected": "Algumas cores foram ignoradas (desconhecidas ou inválidas): {keys}",
       "TableSet": "Tema da mesa: {name}",
-      "TableSuite": "Mesa: voltar ao tema do DAS",
-      "TableFollowsSuite": "A barra da mesa volta a seguir o tema do DAS (Ajustes do DAS, aba Geral).",
+      "TableSuite": "Mesa: voltar ao tema do DAS Legacy",
+      "TableFollowsSuite": "A barra da mesa volta a seguir o tema do DAS Legacy (Ajustes do DAS Legacy, aba Geral).",
       "Token": {
         "bg": "Fundo",
         "panel-top": "Painel (superior)",
@@ -535,7 +539,7 @@
       }
     },
     "SettingsWindow": {
-      "Title": "DAS · Combat UI — Ajustes",
+      "Title": "DAS Legacy · Combat UI (2014) — Ajustes",
       "Menu": {
         "Name": "Ajustes do Combat UI",
         "Label": "Abrir ajustes",
@@ -600,7 +604,7 @@
       },
       "AidHint": {
         "guidance": "Peça a este personagem para conjurar Orientação em você: +1d4 neste teste.",
-        "inspiration": "Peça Inspiração de Bardo: o dado será adicionado se o teste falhar.",
+        "inspiration": "Peça Inspiração de Bardo. Você pode adicionar o dado após a rolagem, antes que o Mestre anuncie o resultado.",
         "help": "Peça Ajuda: o teste terá Vantagem."
       },
       "AidState": {
@@ -624,8 +628,8 @@
         "disadvantage": "Role com Desvantagem, independentemente do que o mestre e a ficha indicarem. Clique novamente para cancelar."
       },
       "Inspired": "Inspiração de {name}",
-      "Reserve": "em caso de falha",
-      "ReserveHint": "Já recebido: após uma falha, você poderá optar por adicionar este dado.",
+      "Reserve": "após a rolagem",
+      "ReserveHint": "Você tem um dado de Inspiração de Bardo. Escolha se quer adicioná-lo antes que o Mestre anuncie o resultado.",
       "Close": "Fechar"
     },
     "Awaiting": {

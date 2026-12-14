@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import {
-  basicActionOf, isBasicAction, isRevertForm, isEngineObject, summonedByOf, ENGINE_FLAGS, engineFlagChanges, engineUsage,
+  issuesOf, legacyWorld, setHeroicOf, coreIdentifierOf, basicActionOf, isBasicAction, isRevertForm, isEngineObject, summonedByOf, ENGINE_FLAGS, engineFlagChanges, engineUsage,
   ritualOf, potionOf, settingsWindowRegistrar, cursorKindsOf
 } from "../module/scripts/adapter/engine.mjs";
 
@@ -99,4 +99,55 @@ describe("cursor kinds (#49, Core #417)", () => {
     withEngine({ ui: { cursorKinds: () => "move" } });
     expect(cursorKindsOf()).toEqual([]);
   });
+});
+
+describe("Legacy Core compatibility", () => {
+  it("starts only with the Legacy fork, 2014 rules and one combat engine", () => {
+    withEngine({});
+    const core = game.modules.get("dnd5e-combat");
+    game.system = { id: "dnd5e" };
+    let rules = "legacy";
+    game.settings = { get: () => rules };
+    expect(legacyWorld()).toBeFalsy();
+    core.url = "https://github.com/Janner3D/dnd5e-combat";
+    expect(legacyWorld()).toBe(true);
+    rules = "modern";
+    expect(legacyWorld()).toBe(false);
+    rules = "legacy";
+    game.modules.set("midi-qol", { active: true });
+    expect(legacyWorld()).toBe(false);
+    game.modules.clear();
+    expect(legacyWorld()).toBe(false);
+  });
+
+  it("respects Core aliases, exclusions and explicit revised sources", () => {
+    withEngine({ content: { identifierOf: () => ({ id: "dual-wielder" }), of: i => ({ withoutDas: i.excluded }) } });
+    expect(coreIdentifierOf({})).toBe("dual-wielder");
+    expect(coreIdentifierOf({ excluded: true })).toBeNull();
+    expect(coreIdentifierOf({ system: { source: { rules: "2024" } } })).toBeNull();
+  });
+
+  it("only the GM can toggle Inspiration on characters, without a reroll card", async () => {
+    const set = vi.fn();
+    withEngine({ heroic: { set } });
+    game.user = { isGM: false };
+    const actor = { type: "character", update: vi.fn() };
+    await setHeroicOf(actor, true);
+    game.user.isGM = true;
+    await setHeroicOf({ ...actor, type: "npc" }, true);
+    expect(actor.update).not.toHaveBeenCalled();
+    await setHeroicOf(actor, true);
+    await setHeroicOf(actor, false);
+    expect(actor.update.mock.calls).toEqual([[{ "system.attributes.inspiration": true }], [{ "system.attributes.inspiration": false }]]);
+    expect(set).not.toHaveBeenCalled();
+  });
+});
+
+it("replaces only the stale Core mastery hint for a spent offhand attack", () => {
+  const issues = ["old hint", "bonus spent"];
+  withEngine({ ui: { issues: () => issues } });
+  game.i18n = { localize: k => k.endsWith("lightExtraUsed") ? "old hint" : k };
+  expect(issuesOf({}, { attackMode: "offhand" })).toEqual(["DDU.Legacy.OffhandUsed", "bonus spent"]);
+  expect(issuesOf({})).toEqual(["old hint", "bonus spent"]);
+  delete globalThis.game;
 });

@@ -22,7 +22,7 @@ import { loc, setting } from "../shared.mjs";
 
 /** États montrés en pastille sur le portrait, du plus important au moins important. */
 const STATUS_PRIORITY = [
-  "unconscious", "paralyzed", "petrified", "stunned", "incapacitated", "concentrating", "invisible",
+  "unconscious", "paralyzed", "petrified", "stunned", "incapacitated", "surprised", "concentrating", "invisible",
   "restrained", "grappled", "frightened", "charmed", "blinded", "prone", "poisoned"
 ];
 

@@ -35,7 +35,7 @@ export function isDead(actor) {
  */
 export function iconEffectsOf(actor) {
   const SHOW = CONST.ACTIVE_EFFECT_SHOW_ICON;
-  return (actor?.appliedEffects ?? []).filter(e => e.img
+  return (actor?.appliedEffects ?? []).filter(e => !e.disabled && !e.isSuppressed && e.img
     && ((e.showIcon === SHOW.ALWAYS) || ((e.showIcon === SHOW.CONDITIONAL) && e.isTemporary)));
 }
 

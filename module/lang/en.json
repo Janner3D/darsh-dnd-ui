@@ -1,7 +1,11 @@
 {
   "DDU": {
+    "Legacy": {
+      "OffhandUsed": "You already made your two-weapon fighting bonus attack this turn.",
+      "Standby": "DAS Legacy Combat UI requires DAS Legacy Core 0.304.0 or later, Legacy (2014) rules, and Midi-QOL disabled."
+    },
     "Preview": {
-      "Title": "DAS · Combat UI — portrait preview",
+      "Title": "DAS Legacy · Combat UI (2014) — portrait preview",
       "Empty": "Control one or more tokens to see their portraits."
     },
     "Budget": {
@@ -76,7 +80,7 @@
         "Sheet": "Open sheet",
         "Remove": "Remove from the bar",
         "Light": "Light / put out",
-        "WithoutDas": "Use without DAS",
+        "WithoutDas": "Use without DAS Legacy",
         "Correction": "GM correction"
       },
       "AddRow": "Add a row",
@@ -91,7 +95,7 @@
       "SneakOff": "Stop hiding (Alt+C)",
       "ShortRest": "Short Rest",
       "LongRest": "Long Rest",
-      "NotOwnedItem": "DAS · Combat UI: add this item to the character sheet first.",
+      "NotOwnedItem": "DAS Legacy · Combat UI (2014): add this item to the character sheet first.",
       "TooltipHint": "Alt: details · T or middle-click: pin",
       "Enchanted": "Enchanted: {names}",
       "Form": "Form: {name}",
@@ -124,7 +128,7 @@
       "MovementClimb": "Climbing: {left} / {allowed}; each square costs {cost}",
       "Climb": "Climb: the wall, or the ceiling if there is one and you can",
       "ClimbMenu": "Climbing: up, down, let go",
-      "NonLethalOn": "Nonlethal attacks: a melee hit that would drop a creature to 0 HP leaves it at 1 HP, Unconscious (click to turn off)",
+      "NonLethalOn": "Nonlethal attacks — a melee hit reducing a creature to 0 HP leaves it unconscious and stable at 0 HP. Click to turn off.",
       "NonLethalOff": "Lethal attacks (click for nonlethal attacks: knock out instead of kill)",
       "TwoHandedOff": "Off hand taken by {name} (two-handed)",
       "VersatileBothHands": "{name} held with both hands — put a shield or a weapon here to hold it in one hand",
@@ -200,7 +204,7 @@
     },
     "Party": {
       "HandRaised": "Hand raised",
-      "Inspiration": "Heroic Inspiration",
+      "Inspiration": "Inspiration",
       "Hide": "Hide the party",
       "Show": "Show the party",
       "Menu": {
@@ -209,18 +213,18 @@
         "RaiseHand": "Raise hand",
         "LowerHand": "Lower hand",
         "Ping": "Ping",
-        "GiveHeroic": "Give Heroic Inspiration",
-        "RemoveHeroic": "Remove Heroic Inspiration"
+        "GiveHeroic": "Give Inspiration",
+        "RemoveHeroic": "Remove Inspiration"
       },
-      "InspirationGive": "Heroic Inspiration: click to give it",
-      "InspirationRemove": "Heroic Inspiration: click to remove it"
+      "InspirationGive": "Inspiration: click to give it",
+      "InspirationRemove": "Inspiration: click to remove it"
     },
     "Portrait": {
       "Ward": "{name}: {value}/{max}",
       "Tier": {
         "unhurt": "Unhurt",
         "hurt": "Hurt",
-        "bloodied": "Bloodied",
+        "bloodied": "Badly wounded",
         "critical": "Critical",
         "down": "Down",
         "dead": "Dead"
@@ -269,9 +273,9 @@
       },
       "EnemyHealth": {
         "Name": "Creature Hit Points shown to players",
-        "Hint": "What a player sees of the HP of a creature whose sheet they cannot see, on DAS portraits (initiative strip, party, bar): on the portrait, and in the initiative strip's tooltip. The GM and owners always see exact HP. Foundry's own token HP bars do not depend on this setting (bar display in the token configuration).",
+        "Hint": "What a player sees of the HP of a creature whose sheet they cannot see, on DAS Legacy portraits (initiative strip, party, bar): on the portrait, and in the initiative strip's tooltip. The GM and owners always see exact HP. Foundry's own token HP bars do not depend on this setting (bar display in the token configuration).",
         "exact": "Exact: veil matches the HP lost, HP in numbers",
-        "tiers": "By tier: red veil and written state (unhurt, hurt, Bloodied, critical), no numbers",
+        "tiers": "By tier: red veil and written state (unhurt, hurt, badly wounded, critical), no numbers",
         "none": "None (only \"Down\" or dead)"
       },
       "frieze": {
@@ -307,7 +311,7 @@
       },
       "friezeDeadMode": {
         "Name": "Strip: dead creatures",
-        "Hint": "What becomes of dead creatures on the Initiative Strip. Hide from players: defeated creatures disappear from the players' Strip, the GM still sees them. Remove from combat: creatures DAS · Core judges dead leave the combat, their tokens and actors stay on the scene. The PC party is never removed. Skipping a defeated NPC's turn is a DAS · Core setting.",
+        "Hint": "What becomes of dead creatures on the Initiative Strip. Hide from players: defeated creatures disappear from the players' Strip, the GM still sees them. Remove from combat: creatures DAS Legacy · Core (2014) judges dead leave the combat, their tokens and actors stay on the scene. The PC party is never removed. Skipping a defeated NPC's turn is a DAS Legacy · Core (2014) setting.",
         "off": "Off (default)",
         "hide": "Hide from players",
         "remove": "Remove from combat"
@@ -414,7 +418,7 @@
       },
       "friezeColors": {
         "Name": "Strip: colors",
-        "Hint": "Disposition (default): the usual frame, from each token's disposition. Faction: each creature wears its faction's color from DAS · Core's faction table (neutral color without one). Side against the party: allies wear the party faction's color, enemies the hostile color, others the neutral color, following the Core's relations, attitudes and grudges. Chat card colors are unaffected.",
+        "Hint": "Disposition (default): the usual frame, from each token's disposition. Faction: each creature wears its faction's color from DAS Legacy · Core (2014)'s faction table (neutral color without one). Side against the party: allies wear the party faction's color, enemies the hostile color, others the neutral color, following the Core's relations, attitudes and grudges. Chat card colors are unaffected.",
         "disposition": "Disposition (default)",
         "faction": "Faction",
         "party": "Side against the party"
@@ -427,7 +431,7 @@
         "Label": "Edit colours",
         "Hint": "Choose the colours of the hotbar, party and turn order: built-in themes, your own, or the table's. Save, export and import themes."
       },
-      "Hint": "Changes show at once; close without applying to go back. The DAS theme of every window (dnd5e light, dark, automatic, or BG3) is chosen in the DAS settings, General tab: these colours are a layer over it, for the HUD only.",
+      "Hint": "Changes show at once; close without applying to go back. The DAS Legacy theme of every window (dnd5e light, dark, automatic, or BG3) is chosen in the DAS Legacy settings, General tab: these colours are a layer over it, for the HUD only.",
       "FollowTable": "Table theme (chosen by the GM)",
       "Builtin": "Built-in",
       "Mine": "My themes",
@@ -448,11 +452,11 @@
       "Saved": "Theme saved: {name}",
       "DeleteConfirm": "Delete the theme \"{name}\"?",
       "Imported": "Theme imported: {name}",
-      "ImportInvalid": "This file is not a DAS · Combat UI theme.",
+      "ImportInvalid": "This file is not a DAS Legacy · Combat UI (2014) theme.",
       "ImportRejected": "Some colours were ignored (unknown or invalid): {keys}",
       "TableSet": "Table theme: {name}",
-      "TableSuite": "Table: back to the DAS theme",
-      "TableFollowsSuite": "The table's HUD follows the DAS theme again (DAS settings, General tab).",
+      "TableSuite": "Table: back to the DAS Legacy theme",
+      "TableFollowsSuite": "The table's HUD follows the DAS Legacy theme again (DAS Legacy settings, General tab).",
       "Token": {
         "bg": "Background",
         "panel-top": "Panel (top)",
@@ -554,7 +558,7 @@
       }
     },
     "SettingsWindow": {
-      "Title": "DAS · Combat UI — Settings",
+      "Title": "DAS Legacy · Combat UI (2014) — Settings",
       "Menu": {
         "Name": "Combat UI settings",
         "Label": "Open settings",
@@ -629,7 +633,7 @@
       },
       "AidHint": {
         "guidance": "Ask this character to cast Guidance on you: +1d4 to this check.",
-        "inspiration": "Ask for Bardic Inspiration: its die is added if the check fails.",
+        "inspiration": "Ask for Bardic Inspiration. You may add the die after rolling, before the GM announces the outcome.",
         "help": "Ask for Help: the check has Advantage."
       },
       "AidState": {
@@ -653,8 +657,8 @@
         "disadvantage": "Roll with Disadvantage, whatever the GM and the sheet say. Click again to cancel."
       },
       "Inspired": "Inspiration from {name}",
-      "Reserve": "if failed",
-      "ReserveHint": "Already received: after a failure, you are offered to add this die.",
+      "Reserve": "after rolling",
+      "ReserveHint": "You have a Bardic Inspiration die. Choose whether to add it before the GM announces the outcome.",
       "Close": "Close"
     },
     "Awaiting": {
@@ -683,7 +687,7 @@
       "TableSaved": "Table layout saved.",
       "Export": "Export this layout (JSON file)",
       "Import": "Import a layout (JSON file)",
-      "ImportFormat": "File refused: not a DAS · Combat UI layout. Nothing changed.",
+      "ImportFormat": "File refused: not a DAS Legacy · Combat UI (2014) layout. Nothing changed.",
       "ImportVersion": "File refused: unknown layout version. Nothing changed.",
       "ImportRejected": "Values left out of the file: {keys}",
       "Imported": "Layout « {name} » loaded: « Save » to keep it, « Cancel » to go back.",

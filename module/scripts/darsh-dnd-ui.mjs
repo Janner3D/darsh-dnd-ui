@@ -17,7 +17,7 @@ import { registerFrieze, startFrieze, getFrieze } from "./runtime/frieze.mjs";
 import { registerParty, startParty, getParty } from "./runtime/party.mjs";
 import { registerCanvas, setupCanvas } from "./runtime/canvas.mjs";
 import { route, listRoutes } from "./runtime/router.mjs";
-import { engineActive, engineReason } from "./adapter/engine.mjs";
+import { engineActive, engineReason, legacyWorld } from "./adapter/engine.mjs";
 import { Portrait } from "./apps/portrait.mjs";
 import { PortraitPreview } from "./apps/preview.mjs";
 import { registerTheme, startTheme } from "./runtime/theme.mjs";
@@ -32,7 +32,10 @@ import { normalize, heldHands } from "./core/layout.mjs";
 
 let preview = null;
 
+let configured = false;
 Hooks.once("init", () => {
+  if ( !legacyWorld() ) return;
+  configured = true;
   registerSettings(applyScale, applyFade, applyCalendars);
   registerFriezeSettings(() => getFrieze()?.scheduleRender());
   registerPartySettings(() => getParty()?.scheduleRender(), () => getParty()?.reattach());
@@ -256,9 +259,13 @@ Hooks.once("init", () => {
   };
 });
 
-Hooks.once("setup", setupCanvas);
+Hooks.once("setup", () => { if ( configured ) setupCanvas(); });
 
 Hooks.once("ready", async () => {
+  if ( !configured || !engineActive() ) {
+    if ( game.user.isGM ) ui.notifications.warn("DDU.Legacy.Standby", { localize: true });
+    return;
+  }
   await migrateScale();
   startTheme();
   applyScale();   // la racine d'abord : les composants se dessinent à la bonne taille

@@ -178,7 +178,7 @@ describe("dnd5e system themes", () => {
       }
     }
   });
-  const dnd5eCss = "F:/Foundry V14/Data/systems/dnd5e/dnd5e.css";
+  const dnd5eCss = process.env.DND5E_CSS ?? "F:/Foundry V14/Data/systems/dnd5e/dnd5e.css";
   it.skipIf(!existsSync(dnd5eCss))("every variable named exists on :root in the installed dnd5e", () => {
     const sheet = readFileSync(dnd5eCss, "utf8");
     const root = sheet.slice(sheet.indexOf(":root {"), sheet.indexOf("@scope"));

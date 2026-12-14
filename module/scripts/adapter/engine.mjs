@@ -8,6 +8,21 @@
 import { log } from "../shared.mjs";
 
 const ENGINE_ID = "dnd5e-combat";
+// Core and the upstream edition share an ID. Check the package before registering UI hooks.
+// The engine API may still be initializing during init, so inspect its active state at ready.
+export function legacyWorld() {
+  const core = game.modules.get(ENGINE_ID);
+  return !!core?.active && (core.url === "https://github.com/Janner3D/dnd5e-combat" || core.title?.startsWith("DAS Legacy"))
+    && game.system.id === "dnd5e" && game.settings.get("dnd5e", "rulesVersion") === "legacy"
+    && !game.modules.get("midi-qol")?.active;
+}
+
+export function coreIdentifierOf(item) {
+  const content = game.modules.get(ENGINE_ID)?.api?.content;
+  const id = content?.identifierOf?.(item)?.id ?? item?.system?.identifier;
+  return id && !content?.of?.(item)?.withoutDas && String(item?.system?.source?.rules) !== "2024" ? id : null;
+}
+
 export const FACTIONS_CHANGED_HOOK = `${ENGINE_ID}.factionsChanged`;
 
 export function factionAppearanceChanged(changes) {
@@ -214,8 +229,12 @@ export function movementOf(token) {
  * Rage, état Neutralisé…) : des phrases déjà traduites. null si le moteur est en veille.
  * @returns {string[]|null}
  */
-export function issuesOf(activity) {
-  return activity ? read("issues", activity) : null;
+export function issuesOf(activity, options={}) {
+  const issues = activity ? read("issues", activity, options) : null;
+  // Legacy Core 0.304.0 retains a mastery reference in this localized message.
+  if ( !options.attackMode || !issues?.length || !game.i18n ) return issues;
+  const used = game.i18n.localize("DND5ECOMBAT.Souci.lightExtraUsed");
+  return issues.map(reason => reason === used ? game.i18n.localize("DDU.Legacy.OffhandUsed") : reason);
 }
 
 /**
@@ -276,14 +295,9 @@ export function openCorrection(subject) {
   return game.modules.get(ENGINE_ID).api.correction.open(subject);
 }
 
-/**
- * MJ : donne ou retire l'Inspiration héroïque d'un personnage joueur — par le moteur ≥ 0.267.0 (`api.heroic.set`, son SPEC §282 : carte
- * et retour à toute la table), sinon par la case de la fiche (dnd5e `system.attributes.inspiration`).
- */
+/** 2014 Inspiration is a sheet toggle. It never starts a Heroic Inspiration reroll. */
 export async function setHeroicOf(actor, on) {
   if ( !game.user.isGM || (actor?.type !== "character") ) return;
-  const set = engineActive() ? game.modules.get(ENGINE_ID).api.heroic?.set : null;
-  if ( typeof set === "function" ) return set(actor, on);
   return actor.update({ "system.attributes.inspiration": !!on });
 }
 

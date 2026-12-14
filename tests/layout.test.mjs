@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   emptyLayout, normalize, capacity, place, remove, move, populate, cleanup, resize, setRows,
-  setWeapon, seedWeapons, totalColumns, formKey, populateTab, columnsOf, isMove, withdrawRefs, VERSION
+  restoreLost, activeWeaponRefs, LOST_MAX, setWeapon, seedWeapons, totalColumns, formKey, populateTab, columnsOf, isMove, withdrawRefs, VERSION
 } from "../module/scripts/core/layout.mjs";
 
 describe("version 2 : passifs retirés", () => {
@@ -211,7 +211,6 @@ describe("armes", () => {
   });
 });
 
-import { restoreLost, activeWeaponRefs, LOST_MAX } from "../module/scripts/core/layout.mjs";
 
 describe("0.19.0 : une arme lâchée reprend sa place quand elle revient", () => {
   const base = () => {

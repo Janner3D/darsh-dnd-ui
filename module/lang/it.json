@@ -1,7 +1,11 @@
 {
   "DDU": {
+    "Legacy": {
+      "OffhandUsed": "Hai già effettuato l’attacco aggiuntivo del combattimento con due armi in questo turno.",
+      "Standby": "DAS Legacy Combat UI richiede DAS Legacy Core 0.304.0 o successivo, le regole Legacy (2014) e Midi-QOL disattivato."
+    },
     "Preview": {
-      "Title": "DAS · Combat UI — anteprima dei ritratti",
+      "Title": "DAS Legacy · Combat UI (2014) — anteprima dei ritratti",
       "Empty": "Controlla uno o più token per vederne i ritratti."
     },
     "Budget": {
@@ -76,7 +80,7 @@
         "Sheet": "Apri la scheda",
         "Remove": "Rimuovi dalla barra",
         "Light": "Accendi / spegni",
-        "WithoutDas": "Usa senza DAS",
+        "WithoutDas": "Usa senza DAS Legacy",
         "Correction": "Correzione del GM"
       },
       "AddRow": "Aggiungi una riga",
@@ -91,7 +95,7 @@
       "SneakOff": "Smetti di nasconderti (Alt+C)",
       "ShortRest": "Riposo Breve",
       "LongRest": "Riposo Lungo",
-      "NotOwnedItem": "DAS · Combat UI: aggiungi prima questo oggetto alla scheda del personaggio.",
+      "NotOwnedItem": "DAS Legacy · Combat UI (2014): aggiungi prima questo oggetto alla scheda del personaggio.",
       "TooltipHint": "Alt: dettagli · T o clic centrale: fissa",
       "Enchanted": "Incantato: {names}",
       "Form": "Forma: {name}",
@@ -124,7 +128,7 @@
       "MovementClimb": "Scalata: {left} / {allowed}; ogni quadretto costa {cost}",
       "Climb": "Scalare: sulla parete, o sul soffitto se ce n'è uno e ne sei capace",
       "ClimbMenu": "Scalata: salire, scendere, lasciarsi cadere",
-      "NonLethalOn": "Attacchi non letali: un colpo in mischia che porterebbe una creatura a 0 PF la lascia a 1 PF, Priva di Sensi (clic per disattivare)",
+      "NonLethalOn": "Attacchi non letali — un colpo in mischia che riduce una creatura a 0 PF la lascia priva di sensi e stabile a 0 PF. Clic per disattivare.",
       "NonLethalOff": "Attacchi letali (clic per gli attacchi non letali: mettere fuori combattimento invece di uccidere)",
       "TwoHandedOff": "Mano secondaria occupata da {name} (a due mani)",
       "VersatileBothHands": "{name} impugnata a due mani — metti qui uno scudo o un'arma per impugnarla con una mano",
@@ -194,7 +198,7 @@
     },
     "Party": {
       "HandRaised": "Mano alzata",
-      "Inspiration": "Ispirazione Eroica",
+      "Inspiration": "Ispirazione",
       "Hide": "Nascondi il gruppo",
       "Show": "Mostra il gruppo",
       "Menu": {
@@ -203,18 +207,18 @@
         "RaiseHand": "Alza la mano",
         "LowerHand": "Abbassa la mano",
         "Ping": "Segnala",
-        "GiveHeroic": "Concedi Ispirazione Eroica",
-        "RemoveHeroic": "Rimuovi Ispirazione Eroica"
+        "GiveHeroic": "Concedi Ispirazione",
+        "RemoveHeroic": "Rimuovi Ispirazione"
       },
-      "InspirationGive": "Ispirazione Eroica: clic per concederla",
-      "InspirationRemove": "Ispirazione Eroica: clic per rimuoverla"
+      "InspirationGive": "Ispirazione: clic per concederla",
+      "InspirationRemove": "Ispirazione: clic per rimuoverla"
     },
     "Portrait": {
       "Ward": "{name}: {value}/{max}",
       "Tier": {
         "unhurt": "Illeso",
         "hurt": "Ferito",
-        "bloodied": "Sanguinante",
+        "bloodied": "Gravemente ferito",
         "critical": "Critico",
         "down": "A terra",
         "dead": "Morto"
@@ -250,9 +254,9 @@
       },
       "EnemyHealth": {
         "Name": "Punti Ferita delle creature mostrati ai giocatori",
-        "Hint": "Ciò che un giocatore vede dei PF di una creatura di cui non può vedere la scheda, sui ritratti di DAS (striscia dell'Iniziativa, gruppo, barra): sul ritratto e nel tooltip della striscia dell'Iniziativa. Il GM e i proprietari vedono sempre i PF esatti. Le barre dei PF dei token di Foundry non dipendono da questa impostazione (visualizzazione delle barre nella configurazione del token).",
+        "Hint": "Ciò che un giocatore vede dei PF di una creatura di cui non può vedere la scheda, sui ritratti di DAS Legacy (striscia dell'Iniziativa, gruppo, barra): sul ritratto e nel tooltip della striscia dell'Iniziativa. Il GM e i proprietari vedono sempre i PF esatti. Le barre dei PF dei token di Foundry non dipendono da questa impostazione (visualizzazione delle barre nella configurazione del token).",
         "exact": "Esatti: velo proporzionale ai PF persi, PF in cifre",
-        "tiers": "Per fasce: velo rosso e stato scritto (illeso, ferito, Sanguinante, critico), senza cifre",
+        "tiers": "Per fasce: velo rosso e stato scritto (illeso, ferito, gravemente ferito, critico), senza cifre",
         "none": "Nessuno (solo «A terra» o morto)"
       },
       "frieze": {
@@ -288,7 +292,7 @@
       },
       "friezeDeadMode": {
         "Name": "Striscia: creature morte",
-        "Hint": "Cosa succede alle creature morte nella Striscia dell'iniziativa. Nascoste ai giocatori: le creature sconfitte spariscono dalla Striscia dei giocatori, il master le vede ancora. Rimosse dal combattimento: le creature che DAS · Core giudica morte lasciano il combattimento, i loro token e attori restano sulla scena. Il gruppo dei PG non viene mai rimosso. Saltare il turno di un PNG sconfitto è un'impostazione di DAS · Core.",
+        "Hint": "Cosa succede alle creature morte nella Striscia dell'iniziativa. Nascoste ai giocatori: le creature sconfitte spariscono dalla Striscia dei giocatori, il master le vede ancora. Rimosse dal combattimento: le creature che DAS Legacy · Core (2014) giudica morte lasciano il combattimento, i loro token e attori restano sulla scena. Il gruppo dei PG non viene mai rimosso. Saltare il turno di un PNG sconfitto è un'impostazione di DAS Legacy · Core (2014).",
         "off": "Disattivato (predefinito)",
         "hide": "Nascoste ai giocatori",
         "remove": "Rimosse dal combattimento"
@@ -391,7 +395,7 @@
       },
       "friezeColors": {
         "Name": "Striscia: colori",
-        "Hint": "Disposizione (predefinito): la cornice abituale, secondo la disposizione di ogni token. Fazione: ogni creatura prende il colore della sua fazione nella tabella delle fazioni di DAS · Core (colore neutrale senza fazione). Schieramento rispetto al gruppo: alleati del colore della fazione dei PG, nemici del colore ostile, gli altri del colore neutrale, secondo relazioni, atteggiamenti e rancori del Core. I colori delle carte chat non cambiano.",
+        "Hint": "Disposizione (predefinito): la cornice abituale, secondo la disposizione di ogni token. Fazione: ogni creatura prende il colore della sua fazione nella tabella delle fazioni di DAS Legacy · Core (2014) (colore neutrale senza fazione). Schieramento rispetto al gruppo: alleati del colore della fazione dei PG, nemici del colore ostile, gli altri del colore neutrale, secondo relazioni, atteggiamenti e rancori del Core. I colori delle carte chat non cambiano.",
         "disposition": "Disposizione (predefinito)",
         "faction": "Fazione",
         "party": "Schieramento rispetto al gruppo"
@@ -404,7 +408,7 @@
         "Label": "Modifica i colori",
         "Hint": "Scegli i colori della Barra, del Gruppo e della Striscia: temi inclusi, i tuoi, oppure quello del tavolo. Salva, esporta e importa temi."
       },
-      "Hint": "Le modifiche si vedono subito; chiudi senza applicare per tornare indietro. Il tema DAS di tutte le finestre (dnd5e chiaro, scuro, automatico o BG3) si sceglie nelle Impostazioni DAS, scheda Generale: questi colori vi si aggiungono, solo per la barra.",
+      "Hint": "Le modifiche si vedono subito; chiudi senza applicare per tornare indietro. Il tema DAS Legacy di tutte le finestre (dnd5e chiaro, scuro, automatico o BG3) si sceglie nelle Impostazioni DAS Legacy, scheda Generale: questi colori vi si aggiungono, solo per la barra.",
       "FollowTable": "Tema del tavolo (scelto dal GM)",
       "Builtin": "Inclusi",
       "Mine": "I miei temi",
@@ -425,11 +429,11 @@
       "Saved": "Tema salvato: {name}",
       "DeleteConfirm": "Eliminare il tema «{name}»?",
       "Imported": "Tema importato: {name}",
-      "ImportInvalid": "Questo file non è un tema di DAS · Combat UI.",
+      "ImportInvalid": "Questo file non è un tema di DAS Legacy · Combat UI (2014).",
       "ImportRejected": "Alcuni colori sono stati ignorati (sconosciuti o non validi): {keys}",
       "TableSet": "Tema del tavolo: {name}",
-      "TableSuite": "Tavolo: torna al tema DAS",
-      "TableFollowsSuite": "La barra del tavolo segue di nuovo il tema DAS (Impostazioni DAS, scheda Generale).",
+      "TableSuite": "Tavolo: torna al tema DAS Legacy",
+      "TableFollowsSuite": "La barra del tavolo segue di nuovo il tema DAS Legacy (Impostazioni DAS Legacy, scheda Generale).",
       "Token": {
         "bg": "Sfondo",
         "panel-top": "Pannello (alto)",
@@ -529,7 +533,7 @@
       }
     },
     "SettingsWindow": {
-      "Title": "DAS · Combat UI — Impostazioni",
+      "Title": "DAS Legacy · Combat UI (2014) — Impostazioni",
       "Menu": {
         "Name": "Impostazioni di Combat UI",
         "Label": "Apri le impostazioni",
@@ -594,7 +598,7 @@
       },
       "AidHint": {
         "guidance": "Chiedi a questo personaggio di lanciare Guida su di te: +1d4 a questa prova.",
-        "inspiration": "Chiedi l'Ispirazione Bardica: il suo dado viene aggiunto se la prova fallisce.",
+        "inspiration": "Chiedi Ispirazione Bardica. Puoi aggiungere il dado dopo il tiro, prima che il DM annunci l’esito.",
         "help": "Chiedi Aiuto: la prova ha Vantaggio."
       },
       "AidState": {
@@ -618,8 +622,8 @@
         "disadvantage": "Tira con Svantaggio, qualunque cosa dicano il GM e la scheda. Clicca di nuovo per annullare."
       },
       "Inspired": "Ispirazione da {name}",
-      "Reserve": "in caso di fallimento",
-      "ReserveHint": "Già ricevuta: dopo un fallimento, ti viene proposto di aggiungere questo dado.",
+      "Reserve": "dopo il tiro",
+      "ReserveHint": "Hai un dado di Ispirazione Bardica. Decidi se aggiungerlo prima che il DM annunci l’esito.",
       "Close": "Chiudi"
     },
     "Awaiting": {

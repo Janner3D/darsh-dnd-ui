@@ -7,7 +7,7 @@
 import {
   activeWeaponRefs, heldHands, summonedSet, equipView, SUMMONED_SET, weaponRotation, cycleWeaponKey, holdWeaponKey, summonedRefs, moveWeapon
 } from "../core/layout.mjs";
-import { resolveRef, equipWeaponSet, enchantmentsOf, offhandMode, isTwoHanded, pairOf } from "../adapter/items.mjs";
+import { resolveRef, equipWeaponSet, enchantmentsOf, offhandMode, offhandState, isTwoHanded, pairOf } from "../adapter/items.mjs";
 import { isSpellWeaponRef, isSpellWeaponItem } from "../adapter/spell-weapons.mjs";
 import { nonLethalOf, setNonLethalOf, ammoOf, setAmmoOf, gripOf, engineUsage } from "../adapter/engine.mjs";
 import { loc, setting } from "../shared.mjs";
@@ -50,7 +50,8 @@ export class BarWeapons {
       const hands = handsOf(key);
       const locked = key === SUMMONED_SET;
       const ref = hands[hand] ?? null;
-      const item = resolveRef(this.bar.actor, ref)?.item;
+      const { item, activity } = resolveRef(this.bar.actor, ref) ?? {};
+      const off = big && hand === 1 ? offhandState(item, activity) : null;
       const mainItem = resolveRef(this.bar.actor, hands[0])?.item;
       const blocked = !item && (hand === 1) && isTwoHanded(mainItem);
       // 2026-12-01: a Versatile weapon held with both hands (engine §588, `api.ui.grip`) greys the empty off hand too, with the same
@@ -59,15 +60,16 @@ export class BarWeapons {
       const ghost = (blocked || bothHands) ? mainItem : null;
       const img = item?.img ?? ghost?.img;
       const enchant = enchantmentsOf(item);
-      const tip = item ? (enchant.length ? `${item.name} — ${loc("Bar.Enchanted", { names: enchant.join(", ") })}` : item.name)
+      const name = off ? [item.name, loc("Budget.Bonus"), ...off.issues].join(" · ") : item?.name;
+      const tip = item ? (enchant.length ? `${name} — ${loc("Bar.Enchanted", { names: enchant.join(", ") })}` : name)
         : blocked ? loc("Bar.TwoHandedOff", { name: mainItem.name })
         : bothHands ? loc("Bar.VersatileBothHands", { name: mainItem.name })
         : loc(hand ? "Bar.OffHand" : "Bar.MainHand");
-      const classes = ["ddu-weapon", big ? "ddu-weapon--big" : "ddu-weapon--small", ghost ? "ddu-weapon--ghost" : "",
+      const classes = ["ddu-weapon", off?.issues.length ? "ddu-weapon--unavailable" : "", big ? "ddu-weapon--big" : "ddu-weapon--small", ghost ? "ddu-weapon--ghost" : "",
         blocked ? "ddu-weapon--blocked" : "", bothHands ? "ddu-weapon--both-hands" : "", locked ? "ddu-weapon--summoned" : ""].filter(Boolean).join(" ");
       const twoHandBadge = ghost ? `<span class="ddu-weapon__two-hands">${esc(loc("Bar.TwoHandsBadge"))}</span>` : "";
       return `<div class="${classes}"
-        data-weapon-set="${key}" data-weapon-hand="${hand}" ${big && !blocked ? 'data-action="useWeapon"' : ""}
+        ${off ? 'data-cost="bonus"' : ""} data-weapon-set="${key}" data-weapon-hand="${hand}" ${big && !blocked ? 'data-action="useWeapon"' : ""}
         ${item && this.bar.canArrange && !locked ? 'draggable="true"' : ""} data-tooltip="${esc(tip)}">
         ${img ? `<img src="${esc(img)}" alt="" draggable="false">` : ""}${enchant.length ? '<span class="ddu-enchant"></span>' : ""}${big ? this.#ammoBadge(item, hand) : ""}${twoHandBadge}</div>`;
     };
@@ -221,16 +223,14 @@ export class BarWeapons {
   useHeld(hand, event) {
     const ref = heldHands(this.bar.layout)[Number(hand)];
     const resolved = resolveRef(this.bar.actor, ref);
-    // §70: a spell weapon (Flame Blade) is the spell's attack activity — it is used as such (the engine plays it at the cast level).
-    if ( resolved?.activity ) return resolved.activity.use({ event });
     const item = resolved?.item;
-    // 0.20.3 : la main secondaire — l'attaque de l'arme Légère tenue dans l'autre main (mode « offhand » de dnd5e : sans le
-    // modificateur positif aux dégâts ; le moteur la fait payer de l'action Bonus). Une arme qui n'a pas ce mode part normalement.
-    const offhand = (Number(hand) === 1) ? offhandMode(item) : null;
+    // Preserve specific attack references and the original cast level of summoned spell weapons.
+    if ( resolved?.activity && item?.type !== "weapon" ) return resolved.activity.use({ event });
+    const offhand = (Number(hand) === 1) ? offhandMode(item, resolved?.activity) : null;
     // §56 : la munition de la pastille part avec l'attaque — le moteur ne rouvre pas sa fenêtre de choix.
     const ammunition = item ? (ammoOf(item)?.current ?? null) : null;
     const engine = { ...(offhand ? { attackMode: offhand } : {}), ...(ammunition ? { ammunition } : {}) };
-    return item?.use({ event, ...(foundry.utils.isEmpty(engine) ? {} : engineUsage(engine)) });
+    return (resolved?.activity ?? item)?.use({ event, ...(foundry.utils.isEmpty(engine) ? {} : engineUsage(engine)) });
   }
 
   /** §56: a click in the ammunition drawer — this ammunition for the weapon the drawer was opened on. */

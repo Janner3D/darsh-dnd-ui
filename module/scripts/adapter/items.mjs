@@ -13,7 +13,7 @@
  */
 import { reasonsFor, upcastOptions, castActivity } from "../core/cells.mjs";
 import { servedPath } from "../core/icon-pack.mjs";
-import { cellStateOf, movableZoneOf, carriedLightOf, spellWeaponsOf, isBasicAction, basicActionOf, isEngineObject, ritualOf } from "./engine.mjs";
+import { engineUsage, coreIdentifierOf, issuesOf, cellStateOf, movableZoneOf, carriedLightOf, spellWeaponsOf, isBasicAction, basicActionOf, isEngineObject, ritualOf } from "./engine.mjs";
 import { log } from "../shared.mjs";
 
 /** #49 (B2): the pack's basic-action icons that loaded, by `basicAction` key. Display only: nothing is written to the item. */
@@ -90,10 +90,8 @@ function hasActivities(item) {
  * d'aptitudes passives : Régénération, Affinité élémentaire…) ou d'un type que dnd5e marque `passive` (repos, début
  * et fin de tour, rencontre ; config.mjs:1031-1096, lu de même par la fiche PNJ, applications/actor/npc-sheet.mjs:514).
  * Sauf « Spécial », marqué passif lui aussi mais porté par des aptitudes qu'on clique (Fougue, Frappe brutale).
- * 0.20.2 : sans type d'activation, une activité qui dépense les utilisations d'un AUTRE objet (une option d'une réserve commune) se
- * déclenche quand même — Vœu d'hostilité (2024 : « quand vous entreprenez l'action Attaque », sans coût propre) dépense le Conduit
- * divin et restait dans les Passifs, impossible à utiliser. Une aptitude qui ne dépense que ses propres utilisations (Acharnement,
- * Chanceux : le moteur les joue) reste passive.
+ * An option spending a shared pool remains available even without its own activation cost.
+ * Features that only consume their own uses remain passive.
  */
 function spendsUses(activity) {
   const own = activity?.item?.id;
@@ -101,7 +99,7 @@ function spendsUses(activity) {
 }
 
 /**
- * Un acteur piège : type de créature personnalisé « Trap » (les pièges du DMG 2024), ou le token d'un objet du moteur. Ses activités
+ * Un acteur piège : type de créature personnalisé « Trap », ou le token d'un objet du moteur. Ses activités
  * n'ont pas de type d'activation (« Trigger Trap ») mais le MJ les lance à la main : elles vont dans la Barre, pas dans les Passifs.
  */
 const TRAP_TYPE = /^(traps?|pièges?)$/i;
@@ -123,11 +121,24 @@ export function isActiveItem(item) {
   return (item.system.activities ?? []).some(isActiveActivity);
 }
 
-/** Sort utilisable sans préparation, ou préparé. */
-export function isSpellReady(item) {
-  if ( item.type !== "spell" ) return true;
-  if ( item.system.level === 0 ) return true;
-  return !item.system.canPrepare || (item.system.prepared ?? 0) > 0;
+/** Only Core can tell whether the character can cast this particular spell as a ritual now. */
+// Pass the decision before Core checks slot availability. Keep native configuration for summons.
+export function ritualUse(item, explicit) {
+  if ( item.type !== "spell" || !item.system.properties?.has?.("ritual") ) return null;
+  const activity = explicit ?? castActivityOf(item);
+  if ( !activity || ritualOf(activity) !== "ritual" ) return null;
+  return { activity, usage: { consume: { spellSlot: false }, scaling: 0, ...engineUsage({ ritual: "ritual" }) } };
+}
+
+function automaticRitual(item) {
+  if ( item.type !== "spell" || !item.system.properties?.has?.("ritual") ) return null;
+  const cast = castActivityOf(item);
+  return cast && ritualOf(cast) === "ritual" ? cast : null;
+}
+
+export function isSpellReady(item, ritualCast=null) {
+  if ( item.type !== "spell" || item.system.level === 0 || !item.system.canPrepare || (item.system.prepared ?? 0) > 0 ) return true;
+  return ritualCast ?? !!automaticRitual(item);
 }
 
 /**
@@ -302,7 +313,9 @@ export function cellView(actor, ref, ctx) {
   }
   const { item } = r;
   if ( item.getFlag?.("dnd5e", "cachedFor") ) return null;   // 0.20.2 : copie de sort d'une activité « cast » (voir tabOf)
-  const activity = r.activity ?? item.system.activities?.contents?.[0] ?? null;
+  // A follow-up activity can precede the cast in a spellbook entry. Keep separately pinned activities independent.
+  const ritual = r.activity ? null : automaticRitual(item);
+  const activity = r.activity ?? ritual ?? item.system.activities?.contents?.[0] ?? null;
   const type = activity?.activation?.type ?? null;
   // 0.19.2 : le coût que le moteur fera payer (Observateur : Chercher par une action Bonus), sinon l'activation de la donnée.
   // 0.25.3 : avec les raisons, en un seul calcul du moteur (`cellStateOf`).
@@ -336,7 +349,7 @@ export function cellView(actor, ref, ctx) {
     || (!!item.system.identifier && (i.system?.identifier === item.system.identifier)));
   // 0.20.0 : un sort que le moteur lancera en rituel d'office (hors combat, sans emplacement — même non préparé avec Savoir rituel,
   // moteur §139) n'est grisé ni « non préparé » ni « pas d'emplacement », et n'ouvre pas le tiroir des niveaux.
-  const ritualCast = isSpell && !!activity && (ritualOf(r.activity ?? activity) === "ritual");
+  const ritualCast = !!ritual || (isSpell && !!r.activity && ritualOf(r.activity) === "ritual");
   const needsSlot = !ritualCast && !running && leveled && (r.activity ? slotted(r.activity)
     : acts.length ? (acts.some(slotted) && !acts.some(freeCast)) : !!CONFIG.DND5E.spellcasting[item.system.method]?.slots);
   const castsWithSlot = leveled && (r.activity ? slotted(r.activity) : acts.some(slotted));
@@ -345,7 +358,7 @@ export function cellView(actor, ref, ctx) {
   // la lançait encore. Pas une arme naturelle (Attaque à mains nues, griffes).
   const counted = (item.type === "consumable") || ((item.type === "weapon") && (item.system.type?.value !== "natural"));
   const quantity = counted ? (item.system.quantity ?? null) : null;
-  const unprepared = isSpell && !ritualCast && !isSpellReady(item);
+  const unprepared = isSpell && !isSpellReady(item, ritualCast);
   const view = {
     ref, kind: r.activity ? "activity" : "item", item, activity: r.activity ?? null, primary: activity,
     name: r.activity ? `${item.name} : ${r.activity.name}` : item.name,
@@ -380,12 +393,32 @@ export function cellView(actor, ref, ctx) {
 /* -------------------------------------------- */
 
 /**
- * 0.20.3 : le mode « main secondaire » de l'arme selon dnd5e (une arme Légère : « offhand », « thrown-offhand » pour une arme de
- * lancer), ou null — une arme sans ce mode ne fait pas d'attaque de main secondaire.
+ * Mirror Core's 2014 two-weapon modes. The system also offers offhand on Light ranged weapons and
+ * for the revised Enhanced Dual Wielding flag. Neither is a legacy two-weapon attack.
+ * Core retains the checks against the previous attack, available hands and the bonus action budget.
  */
-export function offhandMode(item) {
-  const modes = (item?.system?.attackModes ?? []).map(m => m.value);
-  return modes.includes("offhand") ? "offhand" : modes.includes("thrown-offhand") ? "thrown-offhand" : null;
+export function offhandMode(item, activity=null) {
+  if ( item?.type !== "weapon" || !["simpleM", "martialM"].includes(item.system.type?.value) ) return null;
+  const { properties, activities, attackModes } = item.system;
+  if ( properties?.has("two") ) return null;
+  const attacks = activity ? [activity] : (activities?.contents ?? Array.from(activities ?? []));
+  if ( !attacks.some(a => a.type === "attack" && a.attack?.type?.classification === "weapon") ) return null;
+  if ( !properties?.has("lgt") ) {
+    const actor = item.actor ?? activity?.actor;
+    const dual = Array.from(actor?.items ?? []).some(i => i.type === "feat" && coreIdentifierOf(i) === "dual-wielder");
+    if ( !dual ) return null;
+  }
+  const modes = new Set((attackModes ?? []).map(m => m.value));
+  if ( modes.has("oneHanded") || modes.has("offhand") ) return "offhand";
+  return modes.has("thrown") ? "thrown-offhand" : null;
+}
+
+// Core 0.304.0 cell() evaluates an ordinary attack. Only issues() accepts the selected hand.
+export function offhandState(item, activity) {
+  const attackMode = offhandMode(item, activity);
+  if ( !attackMode ) return null;
+  const attack = activity ?? item.system.activities?.contents?.find(a => a.type === "attack" && a.attack?.type?.classification === "weapon");
+  return { cost: "bonus", issues: issuesOf(attack, { attackMode }) ?? [] };
 }
 
 /** Armes de l'acteur pour le premier remplissage des jeux d'armes. */
@@ -393,7 +426,7 @@ export function weaponsOf(actor) {
   return (actor?.items ?? []).filter(i => i.type === "weapon").map(i => ({
     ref: `Item.${i.id}`,
     equipped: !!i.system.equipped,
-    ranged: ["simpleR", "martialR"].includes(i.system.type?.value) || !!i.system.range?.long
+    ranged: ["simpleR", "martialR"].includes(i.system.type?.value) || (!["simpleM", "martialM"].includes(i.system.type?.value) && !!i.system.range?.long)
   }));
 }
 

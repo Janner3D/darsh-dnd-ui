@@ -797,7 +797,7 @@ body.ddu-hide-hotbar #hotbar { display: none; }
 .ddu-weapon--blocked { cursor: not-allowed; border-style: dashed; }
 /* 2026-12-01: the grey goes on the image only, so the red « 2H » badge keeps its colour. A Versatile weapon held with both hands (engine
    §588) greys the empty off hand the same way, but the slot still takes a drop (a shield or a weapon there: back to one hand). */
-.ddu-weapon--blocked img, .ddu-weapon--both-hands img { filter: grayscale(1) brightness(0.6); }
+.ddu-weapon--unavailable > img, .ddu-weapon--blocked img, .ddu-weapon--both-hands img { filter: grayscale(1) brightness(0.6); }
 .ddu-weapon--both-hands { border-style: dashed; }
 .ddu-weapon__two-hands {
   position: absolute; right: 2px; bottom: 2px; padding: 0 3px; border-radius: 3px; pointer-events: none;

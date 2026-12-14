@@ -13,7 +13,7 @@ import { D20Panel } from "./d20.mjs";
 import { shortTooltip } from "./tooltip.mjs";
 import {
   CONTAINERS, TABS, tabContainer, normalize, columnsOf, populate, populateTab, retab, cleanup, withdrawRefs, VERSION,
-  setRows, setWeapon, setActiveWeapons, seedWeapons, restoreLost, unpair,
+  setRows, setWeapon, seedWeapons, restoreLost, unpair,
   heldHands, cycleWeaponKey
 } from "../core/layout.mjs";
 import { roman, matchesFilter, countBadge } from "../core/cells.mjs";
@@ -21,7 +21,7 @@ import { hiddenCount, shownRefs, cellsToDraw, unpreparedButton, toggleUnprepared
 import { rememberedTab, rememberTab } from "../core/bar-tab.mjs";
 import {
   refOf, resolveRef, validRefs, inactiveRefs, autoEntries, tabRefs, classLabel, slotsOf, hasCantrips, classResources,
-  cellView, castActivityOf, weaponsOf, tabOf, offhandMode, pairOf
+  cellView, ritualUse, castActivityOf, weaponsOf, tabOf, offhandMode, offhandState, pairOf
 } from "../adapter/items.mjs";
 import { iconEffectsOf } from "../adapter/actor.mjs";
 import { hpMenuAnchor } from "../core/hp-adjust.mjs";
@@ -894,6 +894,8 @@ export class Bar {
     // Niveau choisi dans le tiroir : l'activité qui dépense l'emplacement (Marque du chasseur en a trois,
     // dont une seule le consomme), sinon dnd5e ouvrirait son choix d'activité et perdrait le niveau. Issue #11 : celle qui a un
     // temps d'incantation d'abord — une suite sans temps d'incantation laissée à « dépense un emplacement » partait à sa place.
+    const ritual = !slot && ritualUse(r.item, r.activity);
+    if ( ritual ) return useFromBar(ritual.activity, { event, ...ritual.usage });
     if ( slot && !activity ) activity = castActivityOf(r.item);
     // §65 : par le moteur — un sort refusé par le seul champ antimagie propose « le faire quand même » (adapter/engine.mjs).
     if ( slot && activity ) return useFromBar(activity, { event, spell: { slot } }, { configure: false });
@@ -1007,8 +1009,9 @@ export class Bar {
     if ( !this.actor || this.element.hidden || !this.layout ) return [];
     const ctx = this.ctx ?? this.#context();
     const out = [];
-    const cell = (ref, extra = {}) => {
-      const view = ref ? this.#viewOf(ref, ctx) : null;
+    const cell = (ref, extra = {}, handState = null) => {
+      const base = ref ? this.#viewOf(ref, ctx) : null;
+      const view = handState && base ? { ...base, ...handState } : base;
       if ( !view ) return null;
       return {
         ref: view.ref, name: view.name, img: view.img, cost: view.cost ?? null, spellLevel: view.spellLevel ?? null,
@@ -1027,9 +1030,10 @@ export class Bar {
     // §76: the hands in hand — the summoned set's when it is in hand.
     const held = heldHands(this.layout);
     add("weapons", loc("Bar.WeaponSet", { n: this.layout.weapons.active + 1 }), [0, 1].map(hand => {
-      const item = resolveRef(this.actor, held[hand])?.item;
-      if ( !item || (hand === 1 && !offhandMode(item)) ) return null;
-      return cell(held[hand], { hand });
+      const { item, activity } = resolveRef(this.actor, held[hand]) ?? {};
+      const state = hand === 1 ? offhandState(item, activity) : null;
+      if ( !item || (hand === 1 && !state) ) return null;
+      return cell(held[hand], { hand }, state);
     }));
     add("default", loc("Bar.Tab.default"), shownRefs(this.actor, CONTAINERS.flatMap(c => this.layout.cells[c] ?? []), ctx).map(ref => cell(ref)));
     add("custom", loc("Bar.Tab.custom"), shownRefs(this.actor, this.layout.cells.custom ?? [], ctx).map(ref => cell(ref)));
@@ -1056,9 +1060,10 @@ export class Bar {
     const r = resolveRef(this.actor, ref);
     if ( !r ) return false;
     if ( hand !== null ) {
-      const offhand = (hand === 1) ? offhandMode(r.item) : null;
-      if ( offhand ) r.item.use({ event, ...engineUsage({ attackMode: offhand }) });
-      else r.item.use({ event });
+      const index = Number(hand);
+      if ( ![0, 1].includes(index) || heldHands(this.layout)[index] !== ref ) return false;
+      if ( index === 1 && !offhandMode(r.item, r.activity) ) return false;
+      this.#weapons.useHeld(index, event);
       return true;
     }
     this.#useCell(ref, event, slot);
@@ -1077,8 +1082,4 @@ export class Bar {
   choose(options) {
     return this.#popups.choose(options);
   }
-}
-
-function round(n) {
-  return Math.round(n * 10) / 10;
 }

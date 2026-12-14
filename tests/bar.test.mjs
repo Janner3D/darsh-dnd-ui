@@ -54,10 +54,11 @@ function collection(docs) {
 }
 
 function item(id, { type = "weapon", modes = [], flags = {}, activities = [] } = {}) {
+  if ( modes.length && !activities.length ) activities = [{ id: "strike", type: "attack", attack: { type: { classification: "weapon" } } }];
   const it = {
     id, name: id, type,
     getFlag: (scope, key) => (scope === "dnd5e-combat" ? flags[key] : undefined),
-    system: { attackModes: modes.map(value => ({ value })), activities: collection(activities) },
+    system: { type: { value: "simpleM" }, properties: new Set(modes.length ? ["lgt", "thr"] : []), attackModes: modes.map(value => ({ value })), activities: collection(activities) },
     use: vi.fn()
   };
   for ( const a of activities ) a.item = it;
@@ -148,8 +149,8 @@ describe("pages()", () => {
     expect(barFor(actorWith([]), null).pages()).toEqual([]);
   });
 
-  it("weapons in hand first; the off hand only with dnd5e's offhand mode; empty pages left out", () => {
-    const sword = item("sword", { modes: ["offhand"] });
+  it("weapons in hand first, offering only eligible secondary attacks", () => {
+    const sword = item("sword", { modes: ["oneHanded", "offhand"] });
     const axe = item("axe");
     views.set("Item.sword", view("Item.sword"));
     views.set("Item.axe", view("Item.axe"));
@@ -158,7 +159,13 @@ describe("pages()", () => {
     expect(pages.map(p => p.tab)).toEqual(["weapons"]);
     expect(pages[0].label).toBe('DDU.Bar.WeaponSet {"n":1}');
     expect(pages[0].cells.map(c => [c.ref, c.hand])).toEqual([["Item.axe", 0], ["Item.sword", 1]]);
-    // The light axe goes to the off hand: it has no offhand mode, it is left out.
+    expect(pages[0].cells[1].cost).toBe("bonus");
+    const issues = vi.fn((_attack, opts) => opts.attackMode === "offhand" ? ["bonus spent"] : []);
+    game.modules.set("dnd5e-combat", { active: true, api: { active: true, ui: { issues } } });
+    expect(barFor(actorWith([sword, axe]), layout).pages()[0].cells[1]).toMatchObject({
+      disabled: true, reasons: ["bonus spent"], cost: "bonus"
+    });
+    // The non-light axe goes to the off hand: it has no offhand mode, it is left out.
     layout.weapons.sets[0] = ["Item.sword", "Item.axe"];
     pages = barFor(actorWith([sword, axe]), layout).pages();
     expect(pages[0].cells.map(c => c.ref)).toEqual(["Item.sword"]);
@@ -216,19 +223,26 @@ describe("pages()", () => {
 
 describe("shortcuts reach dnd5e with the engine's options", () => {
   it("use() with the off hand: dnd5e's offhand attack mode, under the engine's key", () => {
-    const dagger = item("dagger", { modes: ["thrown-offhand"] });
-    const bar = barFor(actorWith([dagger]), layoutOf());
+    const dagger = item("dagger", { modes: ["thrown", "thrown-offhand"] });
+    const bar = barFor(actorWith([dagger]), layoutOf(l => { l.weapons.sets[0][1] = "Item.dagger"; return l; }));
     const event = { type: "click" };
     expect(bar.use("Item.dagger", { hand: 1, event })).toBe(true);
     expect(dagger.use).toHaveBeenCalledWith({ event, "dnd5e-combat": { attackMode: "thrown-offhand" } });
   });
 
-  it("use() with the main hand, or an off hand without that mode: a plain use", () => {
+  it("use() refuses stale and invalid off-hand shortcuts without spending a normal action", () => {
     const club = item("club");
-    const bar = barFor(actorWith([club]), layoutOf());
-    bar.use("Item.club", { hand: 1 });
-    bar.use("Item.club", { hand: 0 });
-    expect(club.use.mock.calls).toEqual([[{ event: null }], [{ event: null }]]);
+    const dagger = item("dagger", { modes: ["oneHanded", "offhand"] });
+    const layout = layoutOf(l => { l.weapons.sets[0] = ["Item.club", "Item.dagger"]; return l; });
+    const bar = barFor(actorWith([club, dagger]), layout);
+    expect(bar.use("Item.club", { hand: 0 })).toBe(true);
+    expect(bar.use("Item.club", { hand: 1 })).toBe(false);
+    layout.weapons.sets[0] = ["Item.dagger", "Item.club"];
+    expect(bar.use("Item.dagger", { hand: 1 })).toBe(false);
+    expect(bar.use("Item.club", { hand: 1 })).toBe(false);
+    expect(bar.use("Item.club", { hand: 2 })).toBe(false);
+    expect(club.use.mock.calls).toEqual([[{ event: null }]]);
+    expect(dagger.use).not.toHaveBeenCalled();
   });
 
   it("use() refuses an unknown cell, and anything while hidden", () => {

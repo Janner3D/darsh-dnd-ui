@@ -1,7 +1,11 @@
 {
   "DDU": {
+    "Legacy": {
+      "OffhandUsed": "本回合你已经使用双武器战斗进行过附赠动作攻击。",
+      "Standby": "DAS Legacy 战斗界面需要 DAS Legacy Core 0.304.0 或更高版本。请选择 Legacy（2014）规则并禁用 Midi-QOL。"
+    },
     "Preview": {
-      "Title": "DAS · 战斗界面 — 肖像预览",
+      "Title": "DAS Legacy · 战斗界面（2014） — 肖像预览",
       "Empty": "控制一个或多个指示物以预览肖像。"
     },
     "Budget": {
@@ -76,7 +80,7 @@
         "Sheet": "打开角色卡",
         "Remove": "从行动栏中移除",
         "Light": "点燃／熄灭",
-        "WithoutDas": "绕过 DAS 使用",
+        "WithoutDas": "绕过 DAS Legacy 使用",
         "Correction": "GM 修正"
       },
       "AddRow": "添加一行",
@@ -91,7 +95,7 @@
       "SneakOff": "停止躲藏（Alt+C）",
       "ShortRest": "短休",
       "LongRest": "长休",
-      "NotOwnedItem": "DAS · 战斗界面：请先将此物品添加到角色卡。",
+      "NotOwnedItem": "DAS Legacy · 战斗界面（2014）：请先将此物品添加到角色卡。",
       "TooltipHint": "Alt 查看详情，T 或鼠标中键固定提示。",
       "Enchanted": "已附魔：{names}",
       "Form": "形态：{name}",
@@ -122,7 +126,7 @@
       "MovementClimb": "攀爬：{left} / {allowed}，每格消耗 {cost}",
       "Climb": "攀爬墙面。如有天花板且允许攀爬，也可爬上天花板。",
       "ClimbMenu": "攀爬：上升、下降或松手",
-      "NonLethalOn": "非致命攻击：近战命中将生物的生命值打到 0 时，使其以 1 点生命值陷入昏迷。点击关闭。",
+      "NonLethalOn": "非致命攻击：近战攻击将生物降至 0 点生命值时，使其昏迷并保持伤势稳定，生命值仍为 0。点击关闭。",
       "NonLethalOff": "致命攻击。点击切换为非致命攻击，使目标昏迷。",
       "TwoHandedOff": "{name} 为双手武器，占用副手",
       "VersatileBothHands": "正双手持握{name}。将盾牌或武器放到此处即可改为单手持握。",
@@ -196,7 +200,7 @@
     },
     "Party": {
       "HandRaised": "已举手",
-      "Inspiration": "英雄激励",
+      "Inspiration": "激励",
       "Hide": "隐藏队伍",
       "Show": "显示队伍",
       "Menu": {
@@ -205,18 +209,18 @@
         "RaiseHand": "举手",
         "LowerHand": "放下手",
         "Ping": "标示位置",
-        "GiveHeroic": "给予英雄激励",
-        "RemoveHeroic": "移除英雄激励"
+        "GiveHeroic": "给予激励",
+        "RemoveHeroic": "移除激励"
       },
-      "InspirationGive": "英雄激励：点击给予",
-      "InspirationRemove": "英雄激励：点击移除"
+      "InspirationGive": "激励：点击给予",
+      "InspirationRemove": "激励：点击移除"
     },
     "Portrait": {
       "Ward": "{name}：{value}/{max}",
       "Tier": {
         "unhurt": "无伤",
         "hurt": "受伤",
-        "bloodied": "浴血",
+        "bloodied": "伤势较重",
         "critical": "重伤",
         "down": "倒下",
         "dead": "死亡"
@@ -252,9 +256,9 @@
       },
       "EnemyHealth": {
         "Name": "向玩家显示生物生命值",
-        "Hint": "控制玩家在 DAS 肖像（先攻条、队伍肖像、行动栏）及先攻条提示中，能看到多少其无权查看角色卡的生物生命值。GM 和角色拥有者始终可查看精确数值。Foundry 自带的指示物生命条由指示物配置控制。",
+        "Hint": "控制玩家在 DAS Legacy 肖像（先攻条、队伍肖像、行动栏）及先攻条提示中，能看到多少其无权查看角色卡的生物生命值。GM 和角色拥有者始终可查看精确数值。Foundry 自带的指示物生命条由指示物配置控制。",
         "exact": "精确值：遮罩与损失的生命值成比例，并显示数值",
-        "tiers": "按伤势分级：显示红色遮罩和文字状态（无伤、受伤、浴血、重伤），隐藏数值",
+        "tiers": "按伤势分级：显示红色遮罩和文字状态（无伤、受伤、伤势较重、重伤），隐藏数值",
         "none": "隐藏（仅显示倒下或死亡）"
       },
       "frieze": {
@@ -387,7 +391,7 @@
         "Label": "编辑配色",
         "Hint": "为快捷栏、队伍肖像和行动顺序选用内置、个人或跑团配色。支持保存、导出和导入。"
       },
-      "Hint": "修改即时预览，关闭且未应用则恢复原样。各个 DAS 窗口的底层主题（D&D 5e 浅色、深色、自动或《博德之门 3》）在 DAS 设置的「常规」页选择。此处配色仅覆盖抬头界面。",
+      "Hint": "修改即时预览，关闭且未应用则恢复原样。各个 DAS Legacy 窗口的底层主题（D&D 5e 浅色、深色、自动或《博德之门 3》）在 DAS Legacy 设置的「常规」页选择。此处配色仅覆盖抬头界面。",
       "FollowTable": "跑团主题（由 GM 选择）",
       "Builtin": "内置",
       "Mine": "我的主题",
@@ -408,11 +412,11 @@
       "Saved": "已保存主题：{name}",
       "DeleteConfirm": "要删除主题「{name}」吗？",
       "Imported": "已导入主题：{name}",
-      "ImportInvalid": "此文件不是 DAS · 战斗界面的主题文件。",
+      "ImportInvalid": "此文件不是 DAS Legacy · 战斗界面（2014）的主题文件。",
       "ImportRejected": "部分色值无效或无法识别，已跳过：{keys}",
       "TableSet": "跑团主题：{name}",
-      "TableSuite": "跑团：恢复 DAS 主题",
-      "TableFollowsSuite": "跑团的抬头界面已恢复使用 DAS 主题，可在 DAS 设置的「常规」页调整。",
+      "TableSuite": "跑团：恢复 DAS Legacy 主题",
+      "TableFollowsSuite": "跑团的抬头界面已恢复使用 DAS Legacy 主题，可在 DAS Legacy 设置的「常规」页调整。",
       "Token": {
         "bg": "背景",
         "panel-top": "面板（上方）",
@@ -514,7 +518,7 @@
       }
     },
     "SettingsWindow": {
-      "Title": "DAS · 战斗界面 — 设置",
+      "Title": "DAS Legacy · 战斗界面（2014） — 设置",
       "Menu": {
         "Name": "战斗界面设置",
         "Label": "打开设置",
@@ -579,7 +583,7 @@
       },
       "AidHint": {
         "guidance": "请求此角色对你施放神导术，使此次检定获得 +1d4。",
-        "inspiration": "请求吟游诗人激励。若检定失败，可加上激励骰。",
+        "inspiration": "请求吟游诗人激励。你可以在掷骰后、GM 宣布成败前选择加上激励骰。",
         "help": "请求协助，使此次检定获得优势。"
       },
       "AidState": {
@@ -603,8 +607,8 @@
         "disadvantage": "无论 GM 和角色卡如何设置，均以劣势掷骰。再次点击可取消。"
       },
       "Inspired": "{name}的激励",
-      "Reserve": "失败时可用",
-      "ReserveHint": "已获得此骰。失败后可选择加上此骰。",
+      "Reserve": "掷骰后",
+      "ReserveHint": "你已有一枚吟游诗人激励骰。在 GM 宣布成败前决定是否加上此骰。",
       "Close": "关闭"
     },
     "Awaiting": {

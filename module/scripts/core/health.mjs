@@ -7,7 +7,7 @@
 export const CRITICAL_PCT = 25;
 
 /**
- * Veil height shown for each health tier, best to worst, when exact HP must not be given. "bloodied" is the 2024 rules term.
+ * Veil height shown for each health tier, best to worst, when exact HP must not be given. "bloodied" is a display key only, not a condition.
  */
 export const TIER_VEIL = { unhurt: 0, hurt: 0.25, bloodied: 0.6, critical: 0.85, down: 1 };
 
@@ -23,7 +23,7 @@ export function readHealth(hp = {}) {
   const max = Math.max(0, Number(hp.max) || 0);
   const value = Math.min(Math.max(0, Number(hp.value) || 0), max || Infinity);
   const temp = Math.max(0, Number(hp.temp) || 0);
-  const bloodied = Number.isFinite(Number(hp.bloodied)) ? Number(hp.bloodied) : 50;
+  const bloodied = hp.bloodied != null && Number.isFinite(Number(hp.bloodied)) ? Number(hp.bloodied) : 50;
   const pct = max > 0 ? (value / max) * 100 : 100;
   return { value, max, temp, bloodied, pct, lost: max > 0 ? 1 - value / max : 0 };
 }

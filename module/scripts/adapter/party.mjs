@@ -3,7 +3,7 @@
  * - Invocations : le moteur marque le token (`flags["dnd5e-combat"].summonedBy` = uuid d'un effet de
  *   l'invocateur, moteur adapter/summons.mjs:76) ; dnd5e marque l'acteur invoqué
  *   (`flags.dnd5e.summon.origin` = uuid de l'objet d'invocation, documents/activity/summon.mjs:145).
- * - Inspiration héroïque : system.attributes.inspiration (data/actor/character.mjs:83).
+ * - Inspiration (2014) : system.attributes.inspiration (data/actor/character.mjs:83).
  */
 import { iconEffectsOf } from "./actor.mjs";
 import { summonedByOf } from "./engine.mjs";
@@ -130,7 +130,13 @@ export function tokenOnScene(actor) {
  */
 export function combatantOf(actor, combat) {
   if ( !combat || !actor ) return null;
-  if ( actor.isToken ) return combat.combatants.find(c => c.tokenId === actor.token?.id) ?? null;
+  // A synthetic actor can have two turns (Thief's Reflexes). Each turn has its own Core budget.
+  if ( actor.isToken ) {
+    const id = actor.token?.id;
+    if ( !id ) return null;
+    const turns = combat.combatants.filter(c => c.tokenId === id);
+    return turns.find(c => c.id === combat.combatant?.id) ?? turns[0] ?? null;
+  }
   const all = combat.combatants.filter(c => (c.actorId === actor.id) || (c.actor?.id === actor.id));
   const linked = all.filter(c => c.token?.actorLink);
   const pool = linked.length ? linked : all;
@@ -146,11 +152,12 @@ export function effectsOf(actor) {
     id: e.id,
     name: e.name,
     img: e.img,
-    concentration: !!e.statuses?.has("concentrating"),
+    concentration: !!e.statuses?.has("concentrating") || e.system?.type === "concentrating"
+      || e.getFlag?.("dnd5e", "type") === "concentration",
     duration: e.duration?.label ?? ""
   }));
 }
 
 export function hasInspiration(actor) {
-  return !!actor?.system?.attributes?.inspiration;
+  return actor?.type === "character" && !!actor.system?.attributes?.inspiration;
 }
